@@ -1,0 +1,28 @@
+// if value is not are ancestor then we will return NULL when we find out are ancentor return that node
+class Solution {
+public:
+     TreeNode*  getLca ( TreeNode* root , TreeNode* p , TreeNode* q ) { 
+        if ( !root || root == p || root == q ) return root; 
+
+    
+
+       TreeNode* lef =  getLca ( root -> left , p , q);
+       TreeNode* rig = getLca ( root -> right , p , q);
+       if ( lef == NULL) return rig;
+
+       if ( rig == NULL) return lef;
+
+       else {
+        return root;
+       }
+        
+        
+     }
+    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
+        
+       return  getLca ( root , p , q);
+    }
+};
+
+//time complexity O(N) 
+// space complexityr (N)
